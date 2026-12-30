@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+int main()
+{
+    int choice, tickets = 0;
+    int available = 50;
+
+    while(1)
+    {
+        printf("\n--- TICKET RESERVATION SYSTEM ---\n");
+        printf("1. Book Ticket\n");
+        printf("2. Cancel Ticket\n");
+        printf("3. Check Available Tickets\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                printf("Enter number of tickets: ");
+                scanf("%d", &tickets);
+
+                if(tickets <= available && tickets > 0)
+                {
+                    available = available - tickets;
+                    printf("Ticket booked successfully!\n");
+                }
+                else
+                {
+                    printf("Tickets not available!\n");
+                }
+                break;
+
+            case 2:
+                printf("Enter number of tickets to cancel: ");
+                scanf("%d", &tickets);
+
+                if(tickets > 0 && tickets <= 50 - available)
+                {
+                    available = available + tickets;
+                    printf("Ticket cancelled successfully!\n");
+                }
+                else
+                {
+                    printf("Invalid cancellation!\n");
+                }
+                break;
+
+            case 3:
+                printf("Available tickets = %d\n", available);
+                break;
+
+            case 4:
+                printf("Thank you!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
